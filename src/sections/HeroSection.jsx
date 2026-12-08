@@ -11,7 +11,6 @@ import {
   Users
 } from 'lucide-react';
 import { clinicData } from '../data/clinicData';
-import heroBgImg from '../assets/hero-bg.jpg';
 import { trackBookingClick } from '../utils/clarity';
 
 export default function HeroSection({ lang, onOpenBooking }) {
@@ -22,7 +21,7 @@ export default function HeroSection({ lang, onOpenBooking }) {
     <section className="hero-section" id="about">
       {/* Background athletic photo & overlay */}
       <div className="hero-bg-image-wrapper">
-        <img src={heroBgImg} alt="FIBERS Physiotherapy Clinic" className="hero-bg-image" />
+        <img src="/sportivalogo.jpeg" alt="Sportiva Clinic" className="hero-bg-image" />
         <div className="hero-bg-overlay" />
       </div>
 
@@ -62,13 +61,13 @@ export default function HeroSection({ lang, onOpenBooking }) {
         <p className="hero-subtitle animate-slide-up-delay">
           {isAr ? (
             <>
-              خبرة متقدمة ورعاية فردية دقيقة في عيادات <strong>FIBERS</strong> للعلاج الطبيعي والتأهيل الرياضي — حيث تعافيك وأداؤك الحركي أولويتنا القصوى.
-              أكثر من <strong>1,500 حالة تعافي ناجحة</strong> في مقرنا بالتجمع الخامس (Platinum Club).
+              خبرة متقدمة ورعاية فردية دقيقة في عيادات <strong>Sportiva</strong> للعلاج الطبيعي والتأهيل الرياضي — حيث تعافيك وأداؤك الحركي أولويتنا القصوى.
+              أكثر من <strong>1,500 حالة تعافي ناجحة</strong> في مقرنا بـ ١١ ميدان الذهبي الخليفة المأمون داخل ProXgym.
             </>
           ) : (
             <>
-              Experience lasting relief, athletic precision, and personalized care at <strong>FIBERS</strong> physiotherapy clinic — where your recovery is our priority.
-              Backed by <strong>1,500+ proven recoveries</strong> at our flagship clinic in New Cairo (Platinum Club).
+              Experience lasting relief, athletic precision, and personalized care at <strong>Sportiva</strong> physiotherapy clinic — where your recovery is our priority.
+              Backed by <strong>1,500+ proven recoveries</strong> at our flagship clinic at 11 El-Zahaby Square, El-Khalifa El-Maamoun (inside ProXgym).
             </>
           )}
         </p>
@@ -100,8 +99,8 @@ export default function HeroSection({ lang, onOpenBooking }) {
           <MapPin size={16} className="text-emerald" />
           <span>
             {isAr 
-              ? 'مقر العيادة: التجمع الخامس - داخل Platinum Club (أمام ملاعب البادل مباشرة)' 
-              : 'Clinic Location: New Cairo - Inside Platinum Club (Directly opp. Padel Courts)'}
+              ? 'مقر العيادة: ١١ ميدان الذهبي الخليفة المأمون داخل ProXgym' 
+              : 'Clinic Location: 11 El-Zahaby Square, El-Khalifa El-Maamoun - Inside ProXgym'}
           </span>
         </div>
 

@@ -42,7 +42,7 @@ export default function ServicesSection({ lang, onSelectService }) {
             <span>{isAr ? 'برامج علاجية وتأهيلية معتمدة' : 'Clinical Protocols'}</span>
           </div>
           <h2 className="section-title">
-            {isAr ? 'خدمات العلاج الطبيعي والتأهيل في FIBERS' : 'Specialized Rehabilitation Services'}
+            {isAr ? 'خدمات العلاج الطبيعي والتأهيل في Sportiva' : 'Specialized Rehabilitation Services'}
           </h2>
           <p className="section-subtitle">
             {isAr 
@@ -92,8 +92,8 @@ export default function ServicesSection({ lang, onSelectService }) {
               </h4>
               <p>
                 {isAr 
-                  ? 'أرسل لنا تقريرك الطبي أو تواصل مباشرة مع أحد أطباء فايبرز على واتساب لتقييم حالتك وتوجيهك للخيار الأمثل.' 
-                  : 'Chat directly with a FIBERS consultant on WhatsApp to assess your symptoms and recommend the right program.'}
+                  ? 'أرسل لنا تقريرك الطبي أو تواصل مباشرة مع أحد أطباء سبورتيفا على واتساب لتقييم حالتك وتوجيهك للخيار الأمثل.' 
+                  : 'Chat directly with a Sportiva consultant on WhatsApp to assess your symptoms and recommend the right program.'}
               </p>
             </div>
           </div>

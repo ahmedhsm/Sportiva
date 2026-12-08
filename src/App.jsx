@@ -4,9 +4,7 @@ import Footer from './components/Footer';
 import WhatsAppCTA from './components/WhatsAppCTA';
 import RecoveryBar from './components/RecoveryBar';
 import HeroSection from './sections/HeroSection';
-import BrandShowcaseSection from './sections/BrandShowcaseSection';
 import WhyTrustSection from './sections/WhyTrustSection';
-import AmbassadorsStack from './components/AmbassadorsStack';
 import ServicesSection from './sections/ServicesSection';
 import SpineHealthSection from './sections/SpineHealthSection';
 import ContactSection from './sections/ContactSection';
@@ -43,7 +41,7 @@ export default function App() {
   };
 
   return (
-    <div className={`fibers-app ${lang === 'ar' ? 'font-arabic' : 'font-latin'}`}>
+    <div className={`sportiva-app ${lang === 'ar' ? 'font-arabic' : 'font-latin'}`}>
       {/* Sticky Top Navbar */}
       <Navbar 
         lang={lang} 
@@ -58,17 +56,7 @@ export default function App() {
           onOpenBooking={handleOpenBooking} 
         />
 
-        <BrandShowcaseSection 
-          lang={lang} 
-          onOpenBooking={handleOpenBooking} 
-        />
-
         <WhyTrustSection 
-          lang={lang} 
-          onOpenBooking={handleOpenBooking} 
-        />
-        
-        <AmbassadorsStack 
           lang={lang} 
           onOpenBooking={handleOpenBooking} 
         />

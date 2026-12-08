@@ -37,8 +37,8 @@ export default function RecoveryBar({ lang = 'ar', onOpenBooking }) {
             </h4>
             <p className="recovery-bar-sub">
               {isAr 
-                ? 'احجز جلستك في مقرنا الرئيسي: التجمع الخامس (Platinum Club - أمام ملاعب البادل)' 
-                : 'Book your session at our flagship clinic: New Cairo (Platinum Club, opp. Padel Courts)'}
+                ? 'احجز جلستك في مقرنا الرئيسي: ١١ ميدان الذهبي الخليفة المأمون داخل ProXgym' 
+                : 'Book your session at our flagship clinic: 11 El-Zahaby Sq., El-Khalifa El-Maamoun (Inside ProXgym)'}
             </p>
           </div>
         </div>

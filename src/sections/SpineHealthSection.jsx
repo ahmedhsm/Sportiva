@@ -46,7 +46,7 @@ export default function SpineHealthSection({ lang = 'ar', onOpenBooking }) {
     <section className="spine-health-section" id="spine-health">
       {/* Background spine photo & overlay */}
       <div className="spine-bg-image-wrapper">
-        <img src={spineBgImg} alt="Spine Therapy - FIBERS Clinic" className="spine-bg-image" />
+        <img src={spineBgImg} alt="Spine Therapy - Sportiva Clinic" className="spine-bg-image" />
         <div className="spine-bg-overlay" />
       </div>
 
@@ -56,7 +56,7 @@ export default function SpineHealthSection({ lang = 'ar', onOpenBooking }) {
         <div className="section-header-center">
           <div className="section-eyebrow">
             <Activity size={16} className="text-blue" />
-            <span>{isAr ? 'سلسلة صحة العمود الفقري والحركة • SPINE HEALTH SERIES' : 'SPINE HEALTH SERIES • FIBERS CLINIC'}</span>
+            <span>{isAr ? 'سلسلة صحة العمود الفقري والحركة • SPINE HEALTH SERIES' : 'SPINE HEALTH SERIES • SPORTIVA CLINIC'}</span>
           </div>
           <h2 className="section-title">
             {isAr ? 'لماذا تشعر بآلام الظهر والعمود الفقري؟' : 'WHY DOES YOUR BACK HURT?'}
@@ -98,7 +98,7 @@ export default function SpineHealthSection({ lang = 'ar', onOpenBooking }) {
               </h4>
               <p className="spine-cta-text">
                 {isAr 
-                  ? 'يقوم استشاريو فايبرز بإجراء فحص بيوميكانيكي شامل للعمود الفقري لتحديد الضغط الميكانيكي وعلاجه فوراً.' 
+                  ? 'يقوم استشاريو سبورتيفا بإجراء فحص بيوميكانيكي شامل للعمود الفقري لتحديد الضغط الميكانيكي وعلاجه فوراً.' 
                   : 'Get a thorough biomechanical spinal assessment and start your targeted decompression protocol.'}
               </p>
             </div>

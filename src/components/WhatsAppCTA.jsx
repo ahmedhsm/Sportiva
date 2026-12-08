@@ -10,13 +10,14 @@ import {
   FileText, 
   ArrowRight, 
   ArrowLeft,
+  ChevronLeft,
+  ChevronRight,
   Sparkles,
   MessageCircle
 } from 'lucide-react';
 import { clinicData } from '../data/clinicData';
 import { generateWhatsAppReservationLink, formatDate } from '../utils/whatsappHelpers';
 import { trackBookingClick } from '../utils/clarity';
-import clinicLogoBadge from '../assets/logo.jpeg';
 
 export default function WhatsAppCTA({ 
   lang = 'ar', 
@@ -35,9 +36,17 @@ export default function WhatsAppCTA({
   const [branch, setBranch] = useState(clinicData.branches[0].id);
   const [service, setService] = useState(clinicData.services[0].id);
   const [date, setDate] = useState(() => {
-    const today = new Date();
-    today.setDate(today.getDate() + 1);
-    return today.toISOString().split('T')[0];
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    if (d.getDay() === 5) {
+      d.setDate(d.getDate() + 1);
+    }
+    return d.toISOString().split('T')[0];
+  });
+  const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+  const [calendarMonth, setCalendarMonth] = useState(() => {
+    const d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), 1);
   });
   const [time, setTime] = useState(clinicData.availableTimes[3] || '03:00 PM');
   const [patientName, setPatientName] = useState('');
@@ -129,8 +138,8 @@ export default function WhatsAppCTA({
             <div className="modal-header">
               <div className="modal-header-branding">
                 <img 
-                  src={clinicLogoBadge} 
-                  alt="FIBERS Clinic" 
+                  src="/sportivalogo.jpeg" 
+                  alt="Sportiva Clinic" 
                   className="modal-logo-badge" 
                 />
                 <div className="modal-steps-indicator">
@@ -140,7 +149,7 @@ export default function WhatsAppCTA({
                       : `STEP ${step} OF 4`}
                   </span>
                   <h3 className="modal-step-title">
-                    {step === 1 && (isAr ? 'مقر العيادة (التجمع الخامس)' : 'Clinic Location (New Cairo)')}
+                    {step === 1 && (isAr ? 'مقر العيادة (الخليفة المأمون)' : 'Clinic Location (Heliopolis)')}
                     {step === 2 && (isAr ? 'اختر نوع الجلسة العلاجية' : 'Choose Service')}
                     {step === 3 && (isAr ? 'حدد التاريخ والموعد المفضل' : 'Pick Date & Time Slot')}
                     {step === 4 && (isAr ? 'جاهز للحجز (تأكيد الواتساب)' : 'Ready to Book')}
@@ -173,7 +182,7 @@ export default function WhatsAppCTA({
                 <div className="step-content step-branch">
                   <p className="step-desc">
                     {isAr 
-                      ? 'مقر عيادة فايبرز المجهز بالكامل بأحدث أجهزة التأهيل والاستشفاء الرياضي:' 
+                      ? 'مقر عيادة سبورتيفا المجهز بالكامل بأحدث أجهزة التأهيل والاستشفاء الرياضي:' 
                       : 'Our fully equipped clinic location for sports recovery & physical therapy:'}
                   </p>
 
@@ -242,13 +251,107 @@ export default function WhatsAppCTA({
                       <Calendar size={16} />
                       <span>{isAr ? 'تاريخ الجلسة:' : 'Preferred Date:'}</span>
                     </label>
-                    <input 
-                      type="date"
-                      value={date}
-                      min={new Date().toISOString().split('T')[0]}
-                      onChange={(e) => setDate(e.target.value)}
-                      className="form-input"
-                    />
+                    <div className="custom-date-picker">
+                      <button
+                        type="button"
+                        onClick={() => setIsCalendarOpen((prev) => !prev)}
+                        className="form-input date-picker-trigger"
+                      >
+                        <span>{formatDate(date, lang)}</span>
+                        <Calendar size={16} className="date-trigger-icon" />
+                      </button>
+
+                      {isCalendarOpen && (() => {
+                        const year = calendarMonth.getFullYear();
+                        const month = calendarMonth.getMonth();
+                        const firstDay = new Date(year, month, 1).getDay();
+                        const daysInMonth = new Date(year, month + 1, 0).getDate();
+                        const todayStart = new Date();
+                        todayStart.setHours(0, 0, 0, 0);
+
+                        const weekdayLabels = isAr
+                          ? ['أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت']
+                          : ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+
+                        const monthLabel = calendarMonth.toLocaleDateString(
+                          isAr ? 'ar-EG' : 'en-US',
+                          { month: 'long', year: 'numeric' }
+                        );
+
+                        const cells = [];
+                        for (let i = 0; i < firstDay; i++) {
+                          cells.push(<div key={`empty-${i}`} className="calendar-day-empty" />);
+                        }
+
+                        for (let day = 1; day <= daysInMonth; day++) {
+                          const cellDate = new Date(year, month, day);
+                          const yyyy = cellDate.getFullYear();
+                          const mm = String(cellDate.getMonth() + 1).padStart(2, '0');
+                          const dd = String(day).padStart(2, '0');
+                          const iso = `${yyyy}-${mm}-${dd}`;
+                          const isFriday = cellDate.getDay() === 5;
+                          const isPast = cellDate < todayStart;
+                          const isDisabled = isFriday || isPast;
+                          const isSelected = date === iso;
+                          const isToday = cellDate.getTime() === todayStart.getTime();
+
+                          cells.push(
+                            <button
+                              key={iso}
+                              type="button"
+                              disabled={isDisabled}
+                              title={isFriday ? (isAr ? 'العيادة مغلقة يوم الجمعة' : 'Closed on Fridays') : ''}
+                              onClick={() => {
+                                setDate(iso);
+                                setIsCalendarOpen(false);
+                              }}
+                              className={`calendar-day-btn ${isDisabled ? 'shaded' : ''} ${isFriday ? 'friday-shaded' : ''} ${isSelected ? 'selected' : ''} ${isToday ? 'today' : ''}`}
+                            >
+                              {day}
+                            </button>
+                          );
+                        }
+
+                        return (
+                          <div className="date-picker-dropdown">
+                            <div className="calendar-header">
+                              <button
+                                type="button"
+                                onClick={() => setCalendarMonth(new Date(year, month - 1, 1))}
+                                className="calendar-nav-btn"
+                                aria-label="Previous month"
+                              >
+                                <ChevronLeft size={16} style={{ transform: isAr ? 'rotate(180deg)' : 'none' }} />
+                              </button>
+                              <span className="calendar-month-title">{monthLabel}</span>
+                              <button
+                                type="button"
+                                onClick={() => setCalendarMonth(new Date(year, month + 1, 1))}
+                                className="calendar-nav-btn"
+                                aria-label="Next month"
+                              >
+                                <ChevronRight size={16} style={{ transform: isAr ? 'rotate(180deg)' : 'none' }} />
+                              </button>
+                            </div>
+
+                            <div className="calendar-weekdays">
+                              {weekdayLabels.map((lbl, idx) => (
+                                <span
+                                  key={lbl}
+                                  className={`calendar-weekday ${idx === 5 ? 'friday-label' : ''}`}
+                                >
+                                  {lbl}
+                                </span>
+                              ))}
+                            </div>
+
+                            <div className="calendar-days-grid">
+                              {cells}
+                            </div>
+                          </div>
+                        );
+                      })()}
+                    </div>
                   </div>
 
                   <div className="form-group">

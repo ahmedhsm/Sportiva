@@ -28,21 +28,21 @@ export default function ContactSection({ lang, onOpenBookingWithBranch }) {
       <div className="section-container">
         
         {/* ================================================================= */}
-        {/* BRANCH SHOWCASE (NEW CAIRO - PLATINUM CLUB)                      */}
+        {/* BRANCH SHOWCASE (EL-KHALIFA EL-MAAMOUN - PROXGYM)                 */}
         {/* ================================================================= */}
         <div className="branches-showcase-wrapper" id="branches">
           <div className="section-header-center">
             <div className="section-eyebrow">
               <MapPin size={16} className="text-emerald" />
-              <span>{isAr ? 'مقر عيادة فايبرز' : 'Our Clinic Location'}</span>
+              <span>{isAr ? 'مقر عيادة سبورتيفا' : 'Our Clinic Location'}</span>
             </div>
             <h2 className="section-title">
-              {isAr ? 'مقرنا الرئيسي في التجمع الخامس' : 'Our Flagship Clinic in New Cairo'}
+              {isAr ? 'مقرنا الرئيسي في الخليفة المأمون' : 'Our Flagship Clinic in Heliopolis'}
             </h2>
             <p className="section-subtitle">
               {isAr 
-                ? 'تفضل بزيارتنا في التجمع الخامس داخل Platinum Club (قطامية ريزيدنس)؛ مركزنا مجهز بأعلى المعايير الطبية العالمية وأحدث أجهزة العلاج الطبيعي والتأهيل الحركي.'
-                : 'Visit us in New Cairo inside Platinum Club (Katameya Residence). Our center features elite medical equipment, advanced recovery technology, and certified clinical specialists.'}
+                ? 'تفضل بزيارتنا في ١١ ميدان الذهبي الخليفة المأمون داخل ProXgym؛ مركزنا مجهز بأعلى المعايير الطبية العالمية وأحدث أجهزة العلاج الطبيعي والتأهيل الحركي.'
+                : 'Visit us at 11 El-Zahaby Square, El-Khalifa El-Maamoun, inside ProXgym. Our center features elite medical equipment, advanced recovery technology, and certified clinical specialists.'}
             </p>
           </div>
 

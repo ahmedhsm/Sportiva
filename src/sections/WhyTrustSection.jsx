@@ -60,7 +60,7 @@ export default function WhyTrustSection({ lang = 'ar', onOpenBooking }) {
               <span>{isAr ? 'معايير الثقة والتميز الطبي' : 'STANDARDS OF EXCELLENCE'}</span>
             </div>
             <h2 className="why-trust-title">
-              {isAr ? 'لماذا يثق الرياضيون في عيادات فايبرز؟' : 'WHY TRUST OUR CLINIC?'}
+              {isAr ? 'لماذا يثق الرياضيون في عيادات سبورتيفا؟' : 'WHY TRUST OUR CLINIC?'}
             </h2>
             <p className="why-trust-subtitle">
               {isAr 
@@ -93,8 +93,8 @@ export default function WhyTrustSection({ lang = 'ar', onOpenBooking }) {
               <MapPin size={16} className="text-blue" />
               <span>
                 {isAr 
-                  ? 'متاحون لخدمتك في مقرنا الرئيسي: التجمع الخامس داخل Platinum Club (أمام ملاعب البادل)' 
-                  : 'Serving you at our flagship clinic: New Cairo inside Platinum Club (opp. Padel Courts)'}
+                  ? 'متاحون لخدمتك في مقرنا الرئيسي: ١١ ميدان الذهبي الخليفة المأمون داخل ProXgym' 
+                  : 'Serving you at our flagship clinic: 11 El-Zahaby Square, El-Khalifa El-Maamoun (inside ProXgym)'}
               </span>
             </div>
 

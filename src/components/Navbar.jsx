@@ -11,7 +11,6 @@ import {
 import { clinicData } from '../data/clinicData';
 import { generateDoctorInquiryLink } from '../utils/whatsappHelpers';
 import { trackBookingClick } from '../utils/clarity';
-import fibersLogo from '../assets/FIBERS_Wordmark_White.png';
 import { InstagramIcon, TikTokIcon } from './SocialIcons';
 
 export default function Navbar({ lang, setLang, onOpenBooking }) {
@@ -37,13 +36,11 @@ export default function Navbar({ lang, setLang, onOpenBooking }) {
   };
 
   const navLinks = [
-    { href: '#about', labelAr: 'عن فايبرز', labelEn: 'About' },
-    { href: '#philosophy', labelAr: 'فلسفتنا', labelEn: 'Philosophy' },
-    { href: '#why-trust', labelAr: 'لماذا فايبرز؟', labelEn: 'Why FIBERS' },
-    { href: '#ambassadors', labelAr: 'أبطال فايبرز', labelEn: 'Ambassadors' },
+    { href: '#about', labelAr: 'عن سبورتيفا', labelEn: 'About' },
+    { href: '#why-trust', labelAr: 'لماذا سبورتيفا؟', labelEn: 'Why Sportiva' },
     { href: '#services', labelAr: 'الخدمات العلاجية', labelEn: 'Services' },
     { href: '#spine-health', labelAr: 'سلسلة العمود الفقري', labelEn: 'Spine Health' },
-    { href: '#branches', labelAr: 'مقر العيادة (التجمع)', labelEn: 'Location' },
+    { href: '#branches', labelAr: 'مقر العيادة', labelEn: 'Location' },
     { href: '#contact', labelAr: 'تواصل معنا', labelEn: 'Contact' }
   ];
 
@@ -56,10 +53,10 @@ export default function Navbar({ lang, setLang, onOpenBooking }) {
       <div className="navbar-container">
         
         {/* Brand Logo */}
-        <a href="#" className="navbar-brand" aria-label="FIBERS Physiotherapy Clinic">
+        <a href="#" className="navbar-brand" aria-label="Sportiva Clinic">
           <img 
-            src={fibersLogo} 
-            alt="FIBERS Physiotherapy Clinic" 
+            src="/sportivalogo.jpeg" 
+            alt="Sportiva Clinic" 
             className="brand-logo-img" 
           />
         </a>
@@ -81,28 +78,34 @@ export default function Navbar({ lang, setLang, onOpenBooking }) {
         <div className="navbar-actions">
           
           {/* Social Media Links */}
-          <div className="navbar-social-links">
-            <a 
-              href={clinicData.info.socials.instagram} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="navbar-social-icon-btn instagram"
-              title="Instagram: fibers.physioclinic"
-              aria-label="Instagram"
-            >
-              <InstagramIcon size={16} />
-            </a>
-            <a 
-              href={clinicData.info.socials.tiktok} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="navbar-social-icon-btn tiktok"
-              title="TikTok: @fibers.physioclinic"
-              aria-label="TikTok"
-            >
-              <TikTokIcon size={16} />
-            </a>
-          </div>
+          {(clinicData.info.socials.instagram || clinicData.info.socials.tiktok) && (
+            <div className="navbar-social-links">
+              {clinicData.info.socials.instagram && (
+                <a 
+                  href={clinicData.info.socials.instagram} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="navbar-social-icon-btn instagram"
+                  title="Sportiva Clinic on Instagram"
+                  aria-label="Instagram"
+                >
+                  <InstagramIcon size={16} />
+                </a>
+              )}
+              {clinicData.info.socials.tiktok && (
+                <a 
+                  href={clinicData.info.socials.tiktok} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="navbar-social-icon-btn tiktok"
+                  title="Sportiva Clinic on TikTok"
+                  aria-label="TikTok"
+                >
+                  <TikTokIcon size={16} />
+                </a>
+              )}
+            </div>
+          )}
 
           {/* Language Switcher */}
           <button 
@@ -193,33 +196,39 @@ export default function Navbar({ lang, setLang, onOpenBooking }) {
               <span>{isAr ? 'استشارة طبية سريعة' : 'Ask the Doctor'}</span>
             </a>
 
-            <div className="mobile-social-row">
-              <a 
-                href={clinicData.info.socials.instagram} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="mobile-social-btn instagram"
-                title="Instagram"
-              >
-                <InstagramIcon size={18} />
-                <span>Instagram</span>
-              </a>
-              <a 
-                href={clinicData.info.socials.tiktok} 
-                target="_blank" 
-                rel="noopener noreferrer" 
-                className="mobile-social-btn tiktok"
-                title="TikTok"
-              >
-                <TikTokIcon size={18} />
-                <span>TikTok</span>
-              </a>
-            </div>
+            {(clinicData.info.socials.instagram || clinicData.info.socials.tiktok) && (
+              <div className="mobile-social-row">
+                {clinicData.info.socials.instagram && (
+                  <a 
+                    href={clinicData.info.socials.instagram} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="mobile-social-btn instagram"
+                    title="Instagram"
+                  >
+                    <InstagramIcon size={18} />
+                    <span>Instagram</span>
+                  </a>
+                )}
+                {clinicData.info.socials.tiktok && (
+                  <a 
+                    href={clinicData.info.socials.tiktok} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="mobile-social-btn tiktok"
+                    title="TikTok"
+                  >
+                    <TikTokIcon size={18} />
+                    <span>TikTok</span>
+                  </a>
+                )}
+              </div>
+            )}
 
             <div className="mobile-branch-quickinfo">
               <div className="mobile-branch-row">
                 <MapPin size={15} />
-                <span>{isAr ? 'التجمع الخامس: Platinum Club (أمام ملاعب البادل)' : 'New Cairo: Platinum Club (Opp. Padel Courts)'}</span>
+                <span>{isAr ? '١١ ميدان الذهبي الخليفة المأمون داخل ProXgym' : '11 El-Zahaby Sq., El-Khalifa El-Maamoun (Inside ProXgym)'}</span>
               </div>
             </div>
           </div>

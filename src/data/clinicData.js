@@ -1,36 +1,36 @@
 export const clinicData = {
   info: {
-    brandName: "FIBERS",
-    brandSubtitleAr: "عيادات فايبرز للعلاج الطبيعي والتأهيل الحركي والرياضي",
+    brandName: "Sportiva",
+    brandSubtitleAr: "عيادات سبورتيفا للعلاج الطبيعي والتأهيل الحركي والرياضي",
     brandSubtitleEn: "Physical Therapy & Sports Performance Clinic",
     sloganAr: "نعيدك إلى كامل طاقتك وأدائك الحركي والرياضي بأحدث البروتوكولات الطبية العالمية",
     sloganEn: "Rebuilding strength, restoring mobility, and returning athletes to peak performance.",
-    whatsappNumber: "201129332296",
-    phoneDisplay: "+201129332296",
+    whatsappNumber: "201149569360",
+    phoneDisplay: "+201149569360",
     branchesCount: 1,
-    emergencyHotline: "+201129332296",
+    emergencyHotline: "+201149569360",
     socials: {
-      instagram: "https://www.instagram.com/fibers.physioclinic?obrf=amk4bWZqOXM2YmQ=",
-      tiktok: "https://www.tiktok.com/@fibers.physioclinic"
+      instagram: "https://www.instagram.com/sportiva.clinic?exln=aTVyN3I3MnVhcmx3&utm_source=qr",
+      tiktok: "https://www.tiktok.com/@sportiva.clinic?_r=1&_t=ZS-9BKKk7CbpKu"
     }
   },
 
-  // CLINIC BRANCH (NEW CAIRO - PLATINUM CLUB)
+  // CLINIC BRANCH (EL-KHALIFA EL-MAAMOUN - PROXGYM)
   branches: [
     {
-      id: "new-cairo",
-      nameAr: "فرع التجمع الخامس (Platinum Club)",
-      nameEn: "New Cairo Branch (Platinum Club)",
-      cityAr: "التجمع الخامس، القاهرة الجديدة",
-      cityEn: "5th Settlement, New Cairo",
-      addressAr: "Platinum Club، قطامية ريزيدنس - أمام ملاعب البادل",
-      addressEn: "Platinum Club, Katameya Residence, in front of Padel Courts",
-      landmarkAr: "داخل Platinum Club - أمام ملاعب البادل مباشرة",
-      landmarkEn: "Inside Platinum Club - Directly opposite Padel Courts",
+      id: "khalifa-maamoun",
+      nameAr: "فرع الخليفة المأمون (ProXgym)",
+      nameEn: "El-Khalifa El-Maamoun Branch (ProXgym)",
+      cityAr: "الخليفة المأمون، مصر الجديدة",
+      cityEn: "El-Khalifa El-Maamoun, Heliopolis",
+      addressAr: "١١ ميدان الذهبي الخليفة المأمون داخل ProXgym",
+      addressEn: "11 El-Zahaby Square, El-Khalifa El-Maamoun, inside ProXgym",
+      landmarkAr: "داخل ProXgym - ١١ ميدان الذهبي الخليفة المأمون",
+      landmarkEn: "Inside ProXgym - 11 El-Zahaby Square",
       hoursAr: "السبت - الخميس: 2:00 م - 11:00 م ",
       hoursEn: "Sat - Thu: 2:00 PM - 11:00 PM ",
-      phone: "01129332296",
-      mapUrl: "https://maps.app.goo.gl/Xst3EeP8KLiw1fSM8?g_st=ic",
+      phone: "01149569360",
+      mapUrl: "https://maps.app.goo.gl/cRRt5F1rEsPCotCG6?g_st=iw",
       badgeAr: "مجهز بأحدث أجهزة الريكفري والتأهيل الرياضي",
       badgeEn: "Equipped with advanced sports recovery & rehab"
     }
@@ -171,23 +171,23 @@ export const clinicData = {
       nameEn: "Dr. Yousef ehab salah",
       titleAr: "أخصائي العلاج الطبيعي وإصابات الملاعب",
       titleEn: "Specialist on sports injuries and rehabilitation",
-      branchAr: "فرع التجمع الخامس (Platinum Club)",
-      branchEn: "New Cairo Branch (Platinum Club)"
+      branchAr: "فرع الخليفة المأمون (ProXgym)",
+      branchEn: "El-Khalifa El-Maamoun Branch (ProXgym)"
     },
     {
       nameAr: "د. شهد ايهاب مشعل",
       nameEn: "Dr.Shahd ehab mashaal ",
       titleAr: "أخصائية العلاج اليدوي والعمود الفقري",
       titleEn: "Spine & Manual Therapy Specialist",
-      branchAr: "فرع التجمع الخامس (Platinum Club)",
-      branchEn: "New Cairo Branch (Platinum Club)"
+      branchAr: "فرع الخليفة المأمون (ProXgym)",
+      branchEn: "El-Khalifa El-Maamoun Branch (ProXgym)"
     }
     
   ],
 
   stats: [
     { value: "1,500+", labelAr: "رياضي ومريض تم علاجهم", labelEn: "Patients & Athletes Treated" },
-    { value: "1", labelAr: "مقر رئيسي متكامل (Platinum Club)", labelEn: "Flagship Clinic (Platinum Club)" },
+    { value: "1", labelAr: "مقر رئيسي متكامل (ProXgym)", labelEn: "Flagship Clinic (ProXgym)" },
     { value: "98%", labelAr: "نسبة الرضا والتعافي التام", labelEn: "Recovery & Satisfaction Rate" },
     { value: "15+", labelAr: "طبيب ومعالج معتمد دولياً", labelEn: "Specialized Physical Therapists" }
   ],
@@ -207,21 +207,21 @@ export const clinicData = {
   faqs: [
     {
       qAr: "هل أحتاج إلى تحويل من طبيب عظام قبل الحضور؟",
-      qEn: "Do I need an orthopedic referral before visiting FIBERS?",
-      aAr: "لا، يقدم فريق أطباء واستشاريي فايبرز كشفاً وتقييماً حركياً شاملاً في أول جلسة لتحديد خطة العلاج المناسبة بدقة.",
+      qEn: "Do I need an orthopedic referral before visiting Sportiva?",
+      aAr: "لا، يقدم فريق أطباء واستشاريي سبورتيفا كشفاً وتقييماً حركياً شاملاً في أول جلسة لتحديد خطة العلاج المناسبة بدقة.",
       aEn: "No referral is required. Our clinical specialists perform a thorough diagnostic assessment in your first session to tailor your recovery protocol."
     },
     {
       qAr: "كيف يتم تأكيد الحجز بعد إرسال رسالة الواتساب؟",
       qEn: "How is the reservation confirmed via WhatsApp?",
-      aAr: "بمجرد إرسال البيانات المنسقة عبر الواتساب، يرد عليك منسق المواعيد في فايبرز خلال دقائق لتأكيد الموعد وإرسال لوكيشن الفرع والتعليمات.",
+      aAr: "بمجرد إرسال البيانات المنسقة عبر الواتساب، يرد عليك منسق المواعيد في سبورتيفا خلال دقائق لتأكيد الموعد وإرسال لوكيشن الفرع والتعليمات.",
       aEn: "Upon submitting your pre-filled message, our clinic coordinator will reply within minutes to confirm the slot and send exact branch directions."
     },
     {
-      qAr: "أين يقع مقر عيادة فايبرز؟",
-      qEn: "Where is FIBERS Clinic located?",
-      aAr: "تقع عيادتنا في التجمع الخامس داخل Platinum Club (قطامية ريزيدنس) مباشرة أمام ملاعب البادل، مجهزة بأحدث أجهزة الاستشفاء والتأهيل الرياضي.",
-      aEn: "Our clinic is located in New Cairo inside Platinum Club (Katameya Residence), directly in front of the Padel courts, fully equipped with advanced recovery technology."
+      qAr: "أين يقع مقر عيادة سبورتيفا؟",
+      qEn: "Where is Sportiva Clinic located?",
+      aAr: "تقع عيادتنا في ١١ ميدان الذهبي الخليفة المأمون داخل ProXgym، مجهزة بأحدث أجهزة الاستشفاء والتأهيل الرياضي.",
+      aEn: "Our clinic is located at 11 El-Zahaby Square, El-Khalifa El-Maamoun, inside ProXgym, fully equipped with advanced recovery technology."
     }
   ]
 };

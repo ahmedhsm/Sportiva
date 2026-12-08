@@ -11,7 +11,6 @@ import {
 import { clinicData } from '../data/clinicData';
 import { generateWhatsAppReservationLink } from '../utils/whatsappHelpers';
 import { trackBookingClick } from '../utils/clarity';
-import fibersLogo from '../assets/FIBERS_Wordmark_White.png';
 import { InstagramIcon, TikTokIcon } from './SocialIcons';
 
 export default function Footer({ lang, onOpenBooking }) {
@@ -31,14 +30,14 @@ export default function Footer({ lang, onOpenBooking }) {
           {/* Col 1: Brand & Bio */}
           <div className="footer-col footer-col-brand">
             <img 
-              src={fibersLogo} 
-              alt="FIBERS Physiotherapy Clinic" 
+              src="/sportivalogo.jpeg" 
+              alt="Sportiva Clinic" 
               className="footer-logo-img" 
             />
             <p className="footer-bio">
               {isAr 
-                ? 'عيادات فايبرز التخصصية للعلاج الطبيعي، إصابات الملاعب، والتأهيل الحركي المتقدم. مقرنا الرئيسي مجهز بأعلى المعايير العالمية في التجمع الخامس (Platinum Club).'
-                : 'FIBERS Specialized Physical Therapy & Sports Performance Clinic. Evidence-based rehabilitation, sports medicine, and elite recovery at our flagship clinic in New Cairo (Platinum Club).'}
+                ? 'عيادات سبورتيفا التخصصية للعلاج الطبيعي، إصابات الملاعب، والتأهيل الحركي المتقدم. مقرنا الرئيسي مجهز بأعلى المعايير العالمية في ١١ ميدان الذهبي الخليفة المأمون داخل ProXgym.'
+                : 'Sportiva Specialized Physical Therapy & Sports Performance Clinic. Evidence-based rehabilitation, sports medicine, and elite recovery at our flagship clinic at 11 El-Zahaby Square, El-Khalifa El-Maamoun (inside ProXgym).'}
             </p>
 
             <div className="footer-cert-badge">
@@ -49,33 +48,39 @@ export default function Footer({ lang, onOpenBooking }) {
             </div>
 
             {/* Social Accounts */}
-            <div className="footer-social-wrapper">
-              <span className="footer-social-title">
-                {isAr ? 'تابعنا على المنصات الرسمية:' : 'Follow Official Channels:'}
-              </span>
-              <div className="footer-social-buttons">
-                <a 
-                  href={clinicData.info.socials.instagram} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="footer-social-btn instagram-btn"
-                  title="FIBERS on Instagram"
-                >
-                  <InstagramIcon size={18} />
-                  <span>Instagram</span>
-                </a>
-                <a 
-                  href={clinicData.info.socials.tiktok} 
-                  target="_blank" 
-                  rel="noopener noreferrer" 
-                  className="footer-social-btn tiktok-btn"
-                  title="FIBERS on TikTok"
-                >
-                  <TikTokIcon size={18} />
-                  <span>TikTok</span>
-                </a>
+            {(clinicData.info.socials.instagram || clinicData.info.socials.tiktok) && (
+              <div className="footer-social-wrapper">
+                <span className="footer-social-title">
+                  {isAr ? 'تابعنا على المنصات الرسمية:' : 'Follow Official Channels:'}
+                </span>
+                <div className="footer-social-buttons">
+                  {clinicData.info.socials.instagram && (
+                    <a 
+                      href={clinicData.info.socials.instagram} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="footer-social-btn instagram-btn"
+                      title="Sportiva Clinic on Instagram"
+                    >
+                      <InstagramIcon size={18} />
+                      <span>Instagram</span>
+                    </a>
+                  )}
+                  {clinicData.info.socials.tiktok && (
+                    <a 
+                      href={clinicData.info.socials.tiktok} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="footer-social-btn tiktok-btn"
+                      title="Sportiva Clinic on TikTok"
+                    >
+                      <TikTokIcon size={18} />
+                      <span>TikTok</span>
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Col 2: Clinic Location */}
@@ -161,31 +166,37 @@ export default function Footer({ lang, onOpenBooking }) {
         {/* Bottom bar */}
         <div className="footer-bottom-bar">
           <p className="footer-copyright">
-            © {new Date().getFullYear()} FIBERS Physical Therapy &amp; Performance. {isAr ? 'جميع الحقوق محفوظة' : 'All rights reserved.'}
+            © {new Date().getFullYear()} Sportiva Clinic - Physical Therapy &amp; Performance. {isAr ? 'جميع الحقوق محفوظة' : 'All rights reserved.'}
           </p>
 
-          <div className="footer-bottom-socials">
-            <a 
-              href={clinicData.info.socials.instagram} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="footer-mini-social"
-              title="FIBERS on Instagram"
-              aria-label="Instagram"
-            >
-              <InstagramIcon size={16} />
-            </a>
-            <a 
-              href={clinicData.info.socials.tiktok} 
-              target="_blank" 
-              rel="noopener noreferrer" 
-              className="footer-mini-social"
-              title="FIBERS on TikTok"
-              aria-label="TikTok"
-            >
-              <TikTokIcon size={16} />
-            </a>
-          </div>
+          {(clinicData.info.socials.instagram || clinicData.info.socials.tiktok) && (
+            <div className="footer-bottom-socials">
+              {clinicData.info.socials.instagram && (
+                <a 
+                  href={clinicData.info.socials.instagram} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="footer-mini-social"
+                  title="Sportiva Clinic on Instagram"
+                  aria-label="Instagram"
+                >
+                  <InstagramIcon size={16} />
+                </a>
+              )}
+              {clinicData.info.socials.tiktok && (
+                <a 
+                  href={clinicData.info.socials.tiktok} 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="footer-mini-social"
+                  title="Sportiva Clinic on TikTok"
+                  aria-label="TikTok"
+                >
+                  <TikTokIcon size={16} />
+                </a>
+              )}
+            </div>
+          )}
 
           <div className="footer-bottom-links">
             <button 
